@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#0f3b5c"/><stop offset=".6" stop-color="#082238"/><stop offset="1" stop-color="#041320"/></radialGradient>
+  <linearGradient id="fish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe3ef"/><stop offset="1" stop-color="#0a8fa6"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e6a52c"/></linearGradient>
+ </defs>
+ <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+ <circle cx="256" cy="256" r="230" fill="none" stroke="url(#gold)" stroke-width="10"/>
+ <circle cx="256" cy="256" r="212" fill="none" stroke="#e6a52c" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 10"/>
+ <path d="M168 198 150 112l56 44 50-66 50 66 56-44-18 86z" fill="url(#gold)"/>
+ <rect x="166" y="200" width="180" height="20" rx="6" fill="url(#gold)"/>
+ <circle cx="150" cy="108" r="11" fill="#ffe08a"/><circle cx="256" cy="86" r="13" fill="#ffe08a"/><circle cx="362" cy="108" r="11" fill="#ffe08a"/>
+ <circle cx="256" cy="168" r="10" fill="#0a8fa6"/>
+ <path d="M118 306c52-70 176-74 236 0-60 74-184 70-236 0z" fill="url(#fish)"/>
+ <path d="M348 306l70-48-14 48 14 48z" fill="url(#fish)"/>
+ <path d="M240 246c20-22 50-26 72-14-22 2-42 8-58 22z" fill="#5fe3ef"/>
+ <path d="M196 270c12 22 12 50 0 72" fill="none" stroke="#063049" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="160" cy="298" r="10" fill="#041320"/><circle cx="163" cy="295" r="3.5" fill="#fff"/>
+ <path d="M236 300q10-10 20 0t20 0 20 0" fill="none" stroke="#063049" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+ <path d="M120 400q34-24 68 0t68 0 68 0 68 0" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M152 430q26-18 52 0t52 0 52 0 52 0" fill="none" stroke="#5fe3ef" stroke-width="7" stroke-linecap="round" stroke-opacity=".8"/>
+</svg>
