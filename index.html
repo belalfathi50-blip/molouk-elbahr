@@ -387,7 +387,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <header class="hdr" id="hdr"><div class="wrap">
  <a class="brand" href="#top" aria-label="ملوك البحر"><img src="assets/logo.svg" alt="لوجو ملوك البحر" width="46" height="46"><b>ملوك البحر</b></a>
- <nav class="nav" aria-label="الأقسام"><a href="#offers">العروض</a><a href="#menu">المنيو</a><a href="#why">ليه إحنا</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
+ <nav class="nav" aria-label="الأقسام"><a href="#menu">المنيو</a><a href="#why">ليه إحنا</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
  <div class="hsoc" data-soc></div>
  <button class="btn btn-red order-top" data-order>اطلب الآن</button>
  <button class="burger" id="burger" aria-label="القائمة"><svg class="ico"><use href="#i-menu"/></svg></button>
@@ -395,7 +395,7 @@ footer .cr img{height:40px;border-radius:6px}
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-dclose></div><div class="pnl">
  <div class="top"><a class="brand" href="#top" data-dclose><img src="assets/logo.svg" alt="" width="46" height="46"><b>ملوك البحر</b></a><button class="xbtn" data-dclose aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
- <nav><a href="#offers" data-dclose>العروض</a><a href="#menu" data-dclose>المنيو</a><a href="#c-fresh" data-dclose>الأسماك الطازة</a><a href="#why" data-dclose>ليه ملوك البحر</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
+ <nav><a href="#menu" data-dclose>المنيو</a><a href="#c-fresh" data-dclose>الأسماك الطازة</a><a href="#why" data-dclose>ليه ملوك البحر</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
  <button class="btn btn-red full" data-order data-dclose><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
  <div class="soc" data-soc2></div>
 </div></div>
@@ -408,7 +408,7 @@ footer .cr img{height:40px;border-radius:6px}
    <span class="kick">أسماك طازة • جمبري • سي فود • وجبات جاهزة</span>
    <h1>ملوك <span>البحر</span></h1>
    <h2>قلب البحر لحد عندك</h2>
-   <p>سمك طازة بالكيلو بالتسوية اللي تحبها، طواجن وكريب وسوري وحواوشي سي فود ووجبات جاهزة… اختار طلبك وابعته على واتساب في أقل من دقيقة.</p>
+   <p>سمك طازة بالكيلو بالتسوية اللي تحبها، طواجن وسندوتشات وحواوشي سي فود ووجبات جاهزة… اختار طلبك وابعته على واتساب في أقل من دقيقة.</p>
    <div class="ctas">
     <button class="btn btn-red" data-order><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
     <a class="btn btn-line" href="#menu">تصفح المنيو</a>
@@ -428,11 +428,6 @@ footer .cr img{height:40px;border-radius:6px}
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#04111d" d="M0 55q90-25 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V90H0z"/></svg>
  </div>
 </section>
-
-<section id="offers"><div class="wrap">
- <div class="sh rv"><div><span class="ttl">عروض <em>ملوك البحر</em></span><p>أي عرض سندوتشات بـ 100 جنيه بس</p></div><a class="more" href="#menu">المنيو كامل <svg class="ico"><use href="#i-arrow"/></svg></a></div>
- <div class="pgrid scroll" id="newGrid"></div>
-</div></section>
 
 <section id="menu">
  <div class="wrap"><div class="sh rv"><div><span class="ttl">المنيو <em>كامل</em></span><p>دوس على أي صنف عشان تضيفه للسلة • الأسعار بالجنيه</p></div></div></div>
@@ -524,6 +519,7 @@ footer .cr img{height:40px;border-radius:6px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/menu-data.js"></script>
+<script src="assets/prices.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 $('yr').textContent=new Date().getFullYear();
@@ -542,6 +538,8 @@ document.querySelectorAll('[data-soc2]').forEach(e=>e.innerHTML=SOC.slice(0,3).m
 $('socg').innerHTML=SOC.map(s=>`<a class="sc rv" href="${s.u}" target="_blank" rel="noopener"><div class="bx ${s.c}"><svg class="ico"><use href="#${s.i}"/></svg></div><div><b>${s.n}</b><span><bdi>${s.d}</bdi></span></div><svg class="ico arr"><use href="#i-ext"/></svg></a>`).join('');
 // ===== menu helpers =====
 const ORDER=Object.keys(S);
+// أسعار اليوم اللي صاحب المحل بيحطها من صفحة prices/ بتغلب أسعار menu-data.js
+if(typeof PRICES!=='undefined')ORDER.forEach(k=>S[k].rows.forEach(r=>{const v=PRICES.p[k+'|'+r[0]];if(v)r[1]=v}));
 const LBL={new:'<span class="lbl new">جديد</span>',hot:'<span class="lbl hot">عرض</span>',star:'<span class="lbl star">★ مميز</span>'};
 const num=v=>(v===X||v==null||v==='')?null:Number(v);
 const meta=(k,i)=>S[k].rows[i][5]||{};
@@ -574,11 +572,13 @@ $('cats').innerHTML=ORDER.map(k=>{const s=S[k];
 // ===== offers & best =====
 const idx=(k,n)=>S[k].rows.findIndex(r=>r[0]===n);
 const pcard=(k,i,tg,gold)=>{const r=S[k].rows[i];return `<article class="pc txt rv"><div class="bd"><span class="tg ${gold?'gold':''}">${tg}</span><h3>${r[0]}</h3><div class="d">${r[2]||S[k].note||S[k].t}</div><div class="ft">${priceHTML(k,i,1)}${addHTML(k,i)}</div></div></article>`};
-$('newGrid').innerHTML=S.offers.rows.map((r,i)=>pcard('offers',i,'عرض 100 ج',0)).join('');
-const BEST=[['meals','وجبة ميكس سي فود'],['meals','وجبة البلطي'],['tagen','طاجن وايت صوص سي فود'],['crepe','كريب جمبري كرسبي'],['hawa','حواوشي ملوك البحر'],['sides','شوربة كريمة سي فود']];
+const BEST=[['meals','وجبة ميكس سي فود'],['meals','وجبة البلطي'],['tagen','طاجن وايت صوص سي فود'],['tagen','طاجن وايت صوص جمبري'],['hawa','حواوشي ملوك البحر'],['sides','شوربة كريمة سي فود']];
 $('offGrid').innerHTML=BEST.map(([k,n])=>pcard(k,idx(k,n),'★ مميز',1)).join('');
 // ===== cart state =====
 let cart=[];try{cart=JSON.parse(localStorage.getItem('mb_cart')||'[]')}catch(e){}
+// السلة القديمة تاخد أسعار النهارده، والصنف أو الحجم اللي اتشال يخرج منها
+cart=cart.filter(c=>{const [k,i,l]=c.id.split('|');if(!S[k]||!S[k].rows[i]||S[k].rows[i][0]!==c.name)return false;
+ const os=opts(k,+i),o=os.find(x=>x.l===l)||(os[0].price==null?os[0]:null);if(!o)return false;c.price=o.price;return true});
 let info={};try{info=JSON.parse(localStorage.getItem('mb_info')||'{}')}catch(e){}
 const save=()=>localStorage.setItem('mb_cart',JSON.stringify(cart));
 const qtyOf=(k,i)=>cart.filter(c=>c.id.startsWith(`${k}|${i}|`)).length?cart.filter(c=>c.id.startsWith(`${k}|${i}|`)).reduce((a,c)=>a+(c.kg?1:c.qty),0):0;
