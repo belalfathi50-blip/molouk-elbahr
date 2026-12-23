@@ -54,6 +54,7 @@ dialog::backdrop{background:#000a}
 <script src="../assets/menu-data.js"></script>
 <script>
 const $=i=>document.getElementById(i);
+// الموقع بيتنشر من فرع gh-pages، والأسعار اليومية بتتحفظ عليه. أي تعديل جديد يبدأ من gh-pages عشان الأسعار ماتضيعش
 const API='https://api.github.com/repos/belalfathi50-blip/molouk-elbahr/contents/assets/prices.js';
 const FIRST=['fresh','shrimp','imported','salted'],ORDER=[...FIRST,...Object.keys(S).filter(k=>!FIRST.includes(k))];
 const key=new URLSearchParams(location.hash.slice(1)).get('k');
@@ -84,7 +85,7 @@ function count(){let n=0,b=0;items.forEach(it=>{const c=changed(it);n+=c;documen
  $('pub').disabled=!n||!!b;$('pub').textContent=b?'فيه سعر مكتوب غلط':n?`راجع وانشر (${n})`:'مفيش تغييرات';return n}
 items.forEach((it,i)=>it.i=i);
 async function gh(o={}){
- const r=await fetch(API+(o.method?'':'?ref=main'),{cache:'no-store',...o,headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}});
+ const r=await fetch(API+(o.method?'':'?ref=gh-pages'),{cache:'no-store',...o,headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}});
  if(!r.ok){const e=new Error(r.status);e.s=r.status;throw e}return r.json()}
 const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const enc=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)).replace(/[^\x00-\xff]/g,''));
@@ -102,7 +103,7 @@ $('yes').onclick=async()=>{
  $('yes').disabled=true;$('yes').textContent='بيتنشر…';
  try{
   let d;for(let n=0;;n++){const l=await load();d={at:new Date().toISOString(),p:{...l.d.p,...up}};
-   try{await gh({method:'PUT',body:JSON.stringify({message:'تحديث أسعار اليوم',branch:'main',sha:l.sha,content:enc('const PRICES='+JSON.stringify(d)+';\n')})});break}
+   try{await gh({method:'PUT',body:JSON.stringify({message:'تحديث أسعار اليوم',branch:'gh-pages',sha:l.sha,content:enc('const PRICES='+JSON.stringify(d)+';\n')})});break}
    catch(e){if(e.s!==409||n>1)throw e}}
   cur=d;draw();$('dlg').close();say('الأسعار اتحفظت، وبتظهر على الموقع خلال دقيقة أو اتنين.');watch(d.at);
  }catch(e){$('dlg').close();say('الأسعار ماتنشرتش. '+why(e),'err')}
