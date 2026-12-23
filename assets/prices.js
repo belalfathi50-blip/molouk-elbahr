@@ -1,1 +1,1 @@
-const PRICES={"at":null,"p":{}};
+const PRICES={"at":"2026-12-23T15:19:04.445Z","p":{"fresh|بلطي سوبر":[90,85,100]}};
