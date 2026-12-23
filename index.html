@@ -519,7 +519,7 @@ footer .cr img{height:40px;border-radius:6px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/menu-data.js"></script>
-<script src="assets/prices.js"></script>
+<script>document.write('<script src="assets/prices.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 const $=id=>document.getElementById(id);
 $('yr').textContent=new Date().getFullYear();
@@ -700,6 +700,16 @@ dr.addEventListener('click',e=>{if(e.target.closest('[data-dclose]'))closeDrawer
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
 sync();
+// ===== لو الصفحة سابت مفتوحة والأسعار اتغيرت، حدّثها لوحدها =====
+let newPrices=false;
+async function checkPrices(){
+ if(document.hidden||typeof PRICES==='undefined')return;
+ try{const t=await(await fetch('assets/prices.js?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/"at":"([^"]+)"/);if(m&&m[1]!==PRICES.at)newPrices=true}catch(e){}
+ if(newPrices&&!document.querySelector('.ov.on,.drawer.on'))location.reload();
+}
+document.addEventListener('visibilitychange',checkPrices);
+addEventListener('pageshow',e=>{if(e.persisted)checkPrices()});
+setInterval(checkPrices,60000);
 // ===== app install (PWA) =====
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const UA=navigator.userAgent;
