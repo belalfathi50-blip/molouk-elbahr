@@ -262,7 +262,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 footer .fs{display:flex;gap:6px}
 footer .cr{display:flex;align-items:center;gap:8px;font-size:.85rem}
-footer .cr img{height:40px;border-radius:6px}
+footer .cr img{height:60px;width:auto}
+/* لوجو العالمية المتحرك: ظاهر طول الزيارة جنب "اطلب الآن" */
+.agy{flex:none;display:block;width:clamp(74px,24vw,108px)}.agy img{width:100%;height:auto;display:block}
+@media(max-width:980px){.hdr .agy{margin-inline-start:auto}.hdr .order-top{margin-inline-start:0!important}}
+@media(max-width:480px){.hdr .wrap{gap:9px}.hdr .brand b{display:none}}
+@media(max-width:350px){.hdr .wrap{gap:6px;width:calc(100% - 20px)}.hdr .btn{padding:0 .7em}}
+
 /* cart */
 .cbar{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:18px;padding:0 18px;height:62px;font-weight:800;font-size:1.05rem;box-shadow:0 18px 40px -12px rgba(10,143,166,.65),0 8px 24px rgba(0,0,0,.5);transform:translateY(160%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
 .cbar.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
@@ -389,6 +395,7 @@ footer .cr img{height:40px;border-radius:6px}
  <a class="brand" href="#top" aria-label="ملوك البحر"><img src="assets/logo.svg" alt="لوجو ملوك البحر" width="46" height="46"><b>ملوك البحر</b></a>
  <nav class="nav" aria-label="الأقسام"><a href="#menu">المنيو</a><a href="#why">ليه إحنا</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
  <div class="hsoc" data-soc></div>
+ <a class="agy" href="https://belalfathi50-blip.github.io/alalamia/" target="_blank" rel="noopener" title="تصميم العالمية للدعاية والإعلان"><img src="assets/alalamia-logo.svg" alt="العالمية للدعاية والإعلان" width="950" height="420"></a>
  <button class="btn btn-red order-top" data-order>اطلب الآن</button>
  <button class="burger" id="burger" aria-label="القائمة"><svg class="ico"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -501,6 +508,7 @@ footer .cr img{height:40px;border-radius:6px}
  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="46" height="46" loading="lazy"><b>ملوك البحر</b></a>
  <div>© <span id="yr"></span> ملوك البحر — 15 مايو</div>
  <div class="fs" data-soc></div>
+ <div class="cr"><span>تصميم</span><a href="https://belalfathi50-blip.github.io/alalamia/" target="_blank" rel="noopener" title="تصميم العالمية للدعاية والإعلان"><img src="assets/alalamia-logo.svg" alt="العالمية للدعاية والإعلان" width="950" height="420" loading="lazy"></a></div>
 </div></footer>
 
 <button class="cbar" id="cbar" aria-label="عرض السلة"><span class="c" id="cbN">0</span><span>عرض السلة</span><span class="t" id="cbT">0 ج</span><svg class="ico"><use href="#i-arrow"/></svg></button>
