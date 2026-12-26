@@ -36,9 +36,13 @@ dialog::backdrop{background:#000a}
 #list{margin:12px 0;padding:0;list-style:none;max-height:46vh;overflow:auto}#list li{padding:9px 0;border-bottom:1px solid #1c3348}
 #list .big{color:#ffc766}
 #msg{padding:14px;border-radius:12px;background:#0b1c2c;border:1px solid #2a4661;margin:14px 0}#msg.err{border-color:#ff6b6b}#msg.ok{border-color:#3ddc97}
+.of{border:1px solid #2a4661;border-radius:16px;padding:14px;margin-top:14px;background:#081724}
+.of label{display:block;color:#9fb3c4;font-size:.95rem;margin-top:10px}.of .two{display:flex;gap:10px}.of .two label{flex:1;min-width:0}
+.of input,.of select{display:block;width:100%;height:52px;margin-top:2px;border-radius:12px;border:1px solid #2a4661;background:#0b1c2c;color:#fff;padding:0 12px;font:800 1.05rem Tajawal,sans-serif}
+.of .bad{border-color:#ff6b6b}.of .del{min-height:44px;margin-top:10px;border:0;background:none;color:#ff9a9a;font-weight:800}.of .old{color:#ffc766;font-weight:800}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div class="w"><img src="../assets/logo.svg" alt=""><div><h1>أسعار ملوك البحر</h1><div class="mut" id="at"></div></div></div></header>
+<header><div class="w"><img src="../assets/logo.svg" alt=""><div><h1>أسعار وعروض ملوك البحر</h1><div class="mut" id="at"></div></div></div></header>
 <div class="w"><div id="msg" role="status" hidden></div></div>
 <section class="w" id="setup" hidden>
  <h2>تجهيز لينك صاحب المحل</h2><p class="mut">الصق مفتاح GitHub هنا، وهيطلعلك لينك خاص تبعته لصاحب المحل. المفتاح مش بيتحفظ في الموقع.</p>
@@ -47,10 +51,10 @@ dialog::backdrop{background:#000a}
 </section>
 <main id="app" hidden>
  <div class="bar"><div class="w"><input id="q" type="search" placeholder="دوّر على صنف" aria-label="دوّر على صنف"><div id="tabs"></div></div></div>
- <div class="w"><p class="mut" style="margin-top:14px">غيّر السعر اللي عايزه ودوس نشر. لو سعر الصنف لسه ماجاش، فضّي خاناته كلها وهيتكتب للزبون "بسعر اليوم".</p><div id="cats"></div></div>
+ <div class="w"><p class="mut" id="hint" style="margin-top:14px">غيّر السعر اللي عايزه ودوس نشر. لو سعر الصنف لسه ماجاش، فضّي خاناته كلها وهيتكتب للزبون "بسعر اليوم".</p><div id="cats"></div></div>
  <div id="go"><div class="w"><button class="btn" id="pub" disabled>مفيش تغييرات</button></div></div>
 </main>
-<dialog id="dlg"><h2 style="margin-top:0">راجع الأسعار قبل النشر</h2><ul id="list"></ul><button class="btn" id="yes">انشر الأسعار</button><button class="btn sec" id="no">ارجع أعدّل</button></dialog>
+<dialog id="dlg"><h2 style="margin-top:0">راجع التغييرات قبل النشر</h2><ul id="list"></ul><button class="btn" id="yes">انشر</button><button class="btn sec" id="no">ارجع أعدّل</button></dialog>
 <script src="../assets/menu-data.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -63,7 +67,26 @@ const items=[];ORDER.forEach(k=>S[k].rows.forEach(r=>{
  const base=r[1],arr=Array.isArray(base)?base:[X],cols=(r[5]&&r[5].c)||S[k].cols,one=r[4]||arr.length===1||!cols.length;
  items.push({id:k+'|'+r[0],k,name:r[0],base,n:arr.length,
   slots:arr.map((v,j)=>({j,l:one?'السعر':cols[j],v})).filter(s=>s.v!==X||base===D)})}));
+// ===== العروض اليومية: n الاسم، d التفاصيل، p السعر، w قبل العرض، e آخر يوم (null = لحد ما يتشال) =====
+const day=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+n*864e5));
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let off=[];const offNow=()=>cur.o||[];
+const nice=e=>new Date(e+'T12:00Z').toLocaleDateString('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});
+const blank=()=>({n:'',d:'',p:'',w:'',e:day(0)});
+const packed=()=>off.map(o=>{const r={n:o.n.trim(),d:o.d.trim(),p:+clean(String(o.p)),e:o.e||null};const w=clean(String(o.w));if(w)r.w=+w;return r});
+const same=(a,b)=>JSON.stringify(a.map(o=>[o.n,o.d||'',o.p,o.w||0,o.e||null]))===JSON.stringify(b.map(o=>[o.n,o.d||'',o.p,o.w||0,o.e||null]));
+const offChanged=()=>!same(packed(),offNow());
+const offBad=o=>{const p=clean(String(o.p)),w=clean(String(o.w));return{n:!o.n.trim(),p:!p||!good(p),w:!!w&&(!good(w)||+w<=+p)}};
+function drawOff(){$('offs').innerHTML=off.map((o,i)=>{const L=[[day(0),'النهارده بس'],[day(1),'لحد بكرة'],[day(2),'3 أيام'],[day(6),'أسبوع'],['','لحد ما أشيله']],old=o.e&&o.e<day(0);
+ if(o.e&&!L.some(x=>x[0]===o.e))L.unshift([o.e,(old?'خلص ':'لحد ')+nice(o.e)]);
+ return `<div class="of" data-o="${i}">${old?'<div class="old">العرض ده خلص ومش ظاهر للزباين. غيّر المدة لو عايز ترجّعه.</div>':''}
+ <label>اسم العرض<input data-f="n" list="names" autocomplete="off" maxlength="60" placeholder="مثلاً: 2 كيلو بوري مشوي" value="${esc(o.n)}"></label>
+ <label>التفاصيل (اختياري)<input data-f="d" autocomplete="off" maxlength="120" placeholder="مثلاً: معاهم رز وسلطات" value="${esc(o.d)}"></label>
+ <div class="two"><label>سعر العرض<input data-f="p" inputmode="decimal" autocomplete="off" value="${esc(o.p)}"></label><label>قبل العرض (اختياري)<input data-f="w" inputmode="decimal" autocomplete="off" value="${esc(o.w)}"></label></div>
+ <label>شغال لحد إمتى<select data-f="e">${L.map(x=>`<option value="${x[0]}"${x[0]===(o.e||'')?' selected':''}>${x[1]}</option>`).join('')}</select></label>
+ <button class="del" data-del="${i}">امسح العرض</button></div>`}).join('')||'<p class="mut" style="margin-top:14px">مفيش عروض مكتوبة. الموقع بيعرض أصناف «عرض» اللي في المنيو لحد ما تضيف عرض.</p>'}
 const say=(t,c)=>{$('msg').textContent=t;$('msg').className=c||'';$('msg').hidden=!t;if(t)scrollTo(0,0)};
+const HINT=$('hint').textContent;
 const live=it=>cur.p[it.id]||it.base;
 const at=(v,j)=>Array.isArray(v)&&v[j]!==X&&v[j]!=null?String(v[j]):'';
 const clean=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').trim();
@@ -75,14 +98,17 @@ function value(it){const a=vals(it);if(a.every(x=>x===''))return D;const o=Array
 const when=t=>t?'آخر نشر: '+new Date(t).toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'لسه مفيش أسعار اتنشرت من هنا';
 function draw(){
  $('at').textContent=when(cur.at);
- $('cats').innerHTML=ORDER.map(k=>`<section data-k="${k}"><h2>${S[k].t}</h2>${items.filter(x=>x.k===k).map(it=>`<div class="it" data-id="${it.i}"><b>${it.name}</b><div class="f">${it.slots.map(s=>`<label>${s.l}<input type="text" inputmode="decimal" autocomplete="off" placeholder="سعر اليوم" value="${at(live(it),s.j)}"></label>`).join('')}</div></div>`).join('')}</section>`).join('');
- show();count();
+ off=offNow().map(o=>({n:o.n,d:o.d||'',p:o.p,w:o.w||'',e:o.e||''}));
+ $('cats').innerHTML=`<section data-k="offers"><h2>عروض النهارده</h2><div id="offs"></div><button class="btn sec" id="addOff">+ ضيف عرض</button><datalist id="names">${items.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist></section>`+ORDER.map(k=>`<section data-k="${k}"><h2>${S[k].t}</h2>${items.filter(x=>x.k===k).map(it=>`<div class="it" data-id="${it.i}"><b>${it.name}</b><div class="f">${it.slots.map(s=>`<label>${s.l}<input type="text" inputmode="decimal" autocomplete="off" placeholder="سعر اليوم" value="${at(live(it),s.j)}"></label>`).join('')}</div></div>`).join('')}</section>`).join('');
+ drawOff();show();count();
 }
 function show(){const q=$('q').value.trim();
  document.querySelectorAll('#cats section').forEach(s=>{let h=0;s.querySelectorAll('.it').forEach(e=>{const ok=!q||items[e.dataset.id].name.includes(q);e.hidden=!ok;h+=ok});s.hidden=q?!h:s.dataset.k!==tab});
- $('tabs').innerHTML=ORDER.map(k=>`<button data-k="${k}" class="${!q&&k===tab?'on':''}">${S[k].t}</button>`).join('')}
+ $('hint').textContent=tab==='offers'&&!q?'العرض بيختفي لوحده من الموقع لما مدته تخلص، وأول عرض هو اللي بيظهر كبير.':HINT;
+ $('tabs').innerHTML=['offers',...ORDER].map(k=>`<button data-k="${k}" class="${!q&&k===tab?'on':''}">${k==='offers'?'★ العروض':S[k].t}</button>`).join('')}
 function count(){let n=0,b=0;items.forEach(it=>{const c=changed(it);n+=c;document.querySelector(`[data-id="${it.i}"]`).classList.toggle('ch',c);ins(it).forEach(e=>{const x=!good(clean(e.value));e.classList.toggle('bad',x);b+=x})});
- $('pub').disabled=!n||!!b;$('pub').textContent=b?'فيه سعر مكتوب غلط':n?`راجع وانشر (${n})`:'مفيش تغييرات';return n}
+ const oc=offChanged();n+=oc;off.forEach((o,i)=>{const x=offBad(o);['n','p','w'].forEach(f=>{const e=document.querySelector(`[data-o="${i}"] [data-f="${f}"]`);e.classList.toggle('bad',x[f]&&(f==='w'||String(o[f])!==''));b+=x[f]})});
+ $('pub').disabled=!n||!!b;$('pub').textContent=b?'فيه خانة ناقصة أو رقم غلط':n?`راجع وانشر (${n})`:'مفيش تغييرات';return n}
 items.forEach((it,i)=>it.i=i);
 async function gh(o={}){
  const r=await fetch(API+(o.method?'':'?ref=gh-pages'),{cache:'no-store',...o,headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}});
@@ -91,26 +117,29 @@ const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),
 const enc=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)).replace(/[^\x00-\xff]/g,''));
 async function load(){const j=await gh();return{sha:j.sha,d:JSON.parse(dec(j.content).replace(/^\s*const PRICES=/,'').replace(/;\s*$/,''))}}
 const why=e=>e.s===401||e.s===403||e.s===404?'اللينك ده مابقاش شغال. كلّم اللي عامل الموقع يبعتلك لينك جديد.':'مفيش اتصال بالموقع دلوقتي. اتأكد من النت وجرّب تاني.';
-$('cats').addEventListener('input',count);
+$('cats').addEventListener('input',e=>{const f=e.target.dataset.f;if(f){const c=e.target.closest('.of');off[c.dataset.o][f]=e.target.value;if(f==='e'&&c.querySelector('.old'))c.querySelector('.old').hidden=!e.target.value||e.target.value>=day(0)}count()});
+$('cats').addEventListener('click',e=>{if(e.target.id==='addOff')off.push(blank());else if(e.target.dataset.del)off.splice(+e.target.dataset.del,1);else return;
+ drawOff();count();if(e.target.id==='addOff')document.querySelector('.of:last-child input').focus()});
 $('q').addEventListener('input',show);
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){tab=k;$('q').value='';show();scrollTo(0,0)}});
 const txt=(it,v)=>v===D||!Array.isArray(v)?'بسعر اليوم':it.slots.map(s=>(it.slots.length>1?s.l+' ':'')+(at(v,s.j)||'مش متاح')).join('، ');
-$('pub').onclick=()=>{$('list').innerHTML=items.filter(changed).map(it=>{const o=live(it),n=value(it),big=it.slots.some(s=>{const a=+at(o,s.j),b=+at(n,s.j);return a&&b&&(b>a*1.5||b<a/1.5)});
+$('pub').onclick=()=>{const om=offChanged()?`<li><b>العروض اللي هتظهر</b>${packed().filter(o=>!o.e||o.e>=day(0)).map(o=>`<br>${esc(o.n)}: ${o.p} ج${o.w?` بدل ${o.w}`:''}، ${o.e?'لحد '+nice(o.e):'لحد ما تشيله'}`).join('')||'<br>مفيش'}</li>`:'';$('list').innerHTML=om+items.filter(changed).map(it=>{const o=live(it),n=value(it),big=it.slots.some(s=>{const a=+at(o,s.j),b=+at(n,s.j);return a&&b&&(b>a*1.5||b<a/1.5)});
  return `<li class="${big?'big':''}"><b>${it.name}</b><br>كان: ${txt(it,o)}<br>بقى: ${txt(it,n)}${big?'<br>فرق كبير، اتأكد من الرقم':''}</li>`}).join('');$('dlg').showModal()};
 $('no').onclick=()=>$('dlg').close();
 $('yes').onclick=async()=>{
  const up={};items.filter(changed).forEach(it=>up[it.id]=value(it));
+ const no=offChanged()?packed():null;
  $('yes').disabled=true;$('yes').textContent='بيتنشر…';
  try{
-  let d;for(let n=0;;n++){const l=await load();d={at:new Date().toISOString(),p:{...l.d.p,...up}};
+  let d;for(let n=0;;n++){const l=await load();d={at:new Date().toISOString(),p:{...l.d.p,...up},o:no||l.d.o||[]};
    try{await gh({method:'PUT',body:JSON.stringify({message:'تحديث أسعار اليوم',branch:'gh-pages',sha:l.sha,content:enc('const PRICES='+JSON.stringify(d)+';\n')})});break}
    catch(e){if(e.s!==409||n>1)throw e}}
-  cur=d;draw();$('dlg').close();say('الأسعار اتحفظت، وبتظهر على الموقع خلال دقيقة أو اتنين.');watch(d.at);
- }catch(e){$('dlg').close();say('الأسعار ماتنشرتش. '+why(e),'err')}
- $('yes').disabled=false;$('yes').textContent='انشر الأسعار'};
+  cur=d;draw();$('dlg').close();say('التغييرات اتحفظت، وبتظهر على الموقع خلال دقيقة أو اتنين.');watch(d.at);
+ }catch(e){$('dlg').close();say('التغييرات ماتنشرتش. '+why(e),'err')}
+ $('yes').disabled=false;$('yes').textContent='انشر'};
 async function watch(t){for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,8000));if(cur.at!==t)return;
- try{if((await(await fetch('../assets/prices.js?'+Date.now(),{cache:'no-store'})).text()).includes(t)){$('msg').textContent='تمام، الأسعار الجديدة ظهرت للزباين.';$('msg').className='ok';return}}catch(e){}}
- $('msg').textContent='الأسعار اتحفظت بس لسه ماظهرتش على الموقع. افتح الموقع بعد شوية واتأكد.'}
+ try{if((await(await fetch('../assets/prices.js?'+Date.now(),{cache:'no-store'})).text()).includes(t)){$('msg').textContent='تمام، التغييرات ظهرت للزباين.';$('msg').className='ok';return}}catch(e){}}
+ $('msg').textContent='التغييرات اتحفظت بس لسه ماظهرتش على الموقع. افتح الموقع بعد شوية واتأكد.'}
 addEventListener('beforeunload',e=>{if(!$('app').hidden&&count())e.preventDefault()});
 addEventListener('hashchange',()=>location.reload());
 $('mk').onclick=async()=>{const t=$('tok').value.trim();if(!t)return;const u=location.href.split('#')[0]+'#k='+encodeURIComponent(t);
