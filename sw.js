@@ -1,4 +1,4 @@
-const C='molouk-elbahr-v5';
+const C='molouk-elbahr-v6';
 const CORE=['./','index.html','assets/menu-data.js','assets/prices.js','assets/logo.svg','assets/icon-192.png','assets/fonts/tajawal-500.woff2','assets/fonts/tajawal-800.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('molouk-elbahr')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

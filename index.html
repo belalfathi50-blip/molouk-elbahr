@@ -381,6 +381,51 @@ footer .cr img{height:60px;width:auto}
 #bdlg .bscr{overflow-x:auto;overscroll-behavior:contain}
 #bdlg img{width:max(100%,860px);max-width:none;height:auto}
 #bdlg .cl{display:flex;margin:14px auto;min-height:48px;padding:0 28px;align-items:center;border-radius:12px;background:var(--gold);color:#1a1205;font-weight:800}
+/* ticker, tiles, daily offers, budget */
+@media(max-width:1180px){.nav{display:none}.burger{display:grid}.hdr .agy{margin-inline-start:auto}.hdr .order-top{margin-inline-start:0!important}}
+.tick{direction:ltr;background:var(--red2);overflow:hidden;border-block:2px solid var(--gold);position:relative;z-index:2}
+.tick .tr{display:flex;width:max-content;transform:translate3d(-50%,0,0);animation:tick 38s linear infinite}
+.tick span{direction:rtl;flex:none;display:inline-flex;align-items:center;gap:22px;padding:12px 0;padding-inline-end:22px;font-family:Lalezar;font-size:clamp(1.2rem,3.6vw,1.5rem);white-space:nowrap}
+.tick span::after{content:"";width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.tick span.g{color:var(--gold2)}
+@keyframes tick{to{transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.tick .tr{transform:none}}
+.dayoff{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.do{display:flex;flex-direction:column;background:var(--char);border:1px solid var(--line);border-radius:22px;padding:20px}
+.do .tg{align-self:flex-start;background:var(--gold);color:#1a1205;font-size:.85rem;font-weight:900;padding:3px 12px;border-radius:8px;margin-bottom:12px}
+.do h3{font-weight:900;font-size:1.25rem;line-height:1.35}
+.do .d{color:var(--mute);font-weight:700;font-size:.95rem;margin:4px 0 14px;flex:1}
+.do .ft{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.do s{color:var(--mute);font:700 1rem Cairo;margin-inline-start:10px}
+.do:first-child{grid-row:span 2;border-color:var(--line2);background:radial-gradient(90% 80% at 100% 0,rgba(10,143,166,.38),transparent 70%),var(--char);padding:clamp(22px,3vw,36px)}
+.do:first-child h3{font-family:Lalezar;font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1.15}
+.do:first-child .price{font-size:2.3rem}
+.do:only-child{grid-column:1/-1}
+@media(max-width:820px){.dayoff{grid-template-columns:1fr}.do:first-child{grid-row:auto}}
+.ctiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:980px){.ctiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+.ctile{display:flex;flex-direction:column;min-height:158px;padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(150deg,#0f3248,var(--char) 70%);transition:transform .35s var(--ease),border-color .35s}
+.ctile:hover{transform:translateY(-4px);border-color:var(--line2)}
+.ctile svg{width:44px;height:44px;margin-bottom:auto;fill:none;stroke:var(--aqua);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctile b{font-family:Lalezar;font-weight:400;font-size:clamp(1.3rem,4.2vw,1.55rem);line-height:1.15;margin-top:14px}
+.ctile small{color:var(--mute);font-weight:700;font-size:.88rem;margin-top:4px}
+.ctile small i{font-style:normal;color:var(--gold);font-family:Cairo;font-weight:900}
+.bud{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+@media(max-width:860px){.bud{grid-template-columns:1fr}}
+.bchips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bchips button{min-height:68px;border-radius:18px;border:1.5px solid var(--line);background:var(--char);font:900 1.7rem Cairo}
+.bchips small{font:800 .85rem Tajawal;margin-inline-start:4px}
+.bchips .on{background:var(--red2);border-color:var(--aqua)}
+.bnote{color:var(--mute);font-weight:700;margin-top:14px;font-size:.92rem}
+.budc{background:var(--char);border:1.5px solid var(--line2);border-radius:24px;padding:clamp(20px,3vw,30px)}
+.budc .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.budc h4{font-family:Lalezar;font-weight:400;font-size:clamp(1.6rem,4.6vw,2.1rem);line-height:1.15}
+.budc .alt{border:1.5px solid var(--line2);border-radius:12px;padding:8px 14px;font-weight:800;color:var(--gold2);min-height:44px}
+.bln{list-style:none;margin:16px 0}
+.bln li{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-weight:800}
+.bln span{flex:1}.bln small{color:var(--mute)}.bln b{font-family:Cairo;color:var(--gold)}
+.btot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-weight:800;color:var(--mute)}
+.btot b{font:900 2rem Cairo;color:#fff;margin-inline:6px}.btot em{font-style:normal;color:var(--gold2);display:block;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -410,7 +455,7 @@ footer .cr img{height:60px;width:auto}
 
 <header class="hdr" id="hdr"><div class="wrap">
  <a class="brand" href="#top" aria-label="ملوك البحر"><img src="assets/logo.svg" alt="لوجو ملوك البحر" width="46" height="46"><b>ملوك البحر</b></a>
- <nav class="nav" aria-label="الأقسام"><a href="#menu">المنيو</a><a href="#why">ليه إحنا</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
+ <nav class="nav" aria-label="الأقسام"><a href="#offers">العروض</a><a href="#cats-idx">الأقسام</a><a href="#budget">على قد جيبك</a><a href="#menu">المنيو</a><a href="#why">ليه إحنا</a><a href="#app">التطبيق</a><a href="#contact">تواصل معانا</a></nav>
  <div class="hsoc" data-soc></div>
  <a class="agy" href="https://belalfathi50-blip.github.io/alalamia/" target="_blank" rel="noopener" title="تصميم العالمية للدعاية والإعلان"><img src="assets/alalamia-logo.svg" alt="العالمية للدعاية والإعلان" width="950" height="420"></a>
  <button class="btn btn-red order-top" data-order>اطلب الآن</button>
@@ -419,7 +464,7 @@ footer .cr img{height:60px;width:auto}
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-dclose></div><div class="pnl">
  <div class="top"><a class="brand" href="#top" data-dclose><img src="assets/logo.svg" alt="" width="46" height="46"><b>ملوك البحر</b></a><button class="xbtn" data-dclose aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button></div>
- <nav><a href="#menu" data-dclose>المنيو</a><a href="#c-fresh" data-dclose>الأسماك الطازة</a><a href="#why" data-dclose>ليه ملوك البحر</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
+ <nav><a href="#offers" data-dclose>عروض النهارده</a><a href="#cats-idx" data-dclose>الأقسام</a><a href="#budget" data-dclose>على قد جيبك</a><a href="#menu" data-dclose>المنيو</a><a href="#c-fresh" data-dclose>الأسماك الطازة</a><a href="#why" data-dclose>ليه ملوك البحر</a><a href="#app" data-dclose>حمّل التطبيق</a><a href="#contact" data-dclose>تواصل معانا</a></nav>
  <button class="btn btn-red full" data-order data-dclose><svg class="ico"><use href="#i-cart"/></svg>اطلب الآن</button>
  <div class="soc" data-soc2></div>
 </div></div>
@@ -458,6 +503,23 @@ footer .cr img{height:60px;width:auto}
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#04111d" d="M0 55q90-25 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V90H0z"/></svg>
  </div>
 </section>
+
+<div class="tick" aria-hidden="true"><div class="tr" id="tickTr"></div></div>
+
+<section id="offers" class="bandbg"><div class="wrap">
+ <div class="sh rv"><div><span class="ttl">عروض <em>النهارده</em></span><p id="offDay"></p></div></div>
+ <div class="dayoff rv" id="dayOff"></div>
+</div></section>
+
+<section id="cats-idx" style="padding-top:20px"><div class="wrap">
+ <div class="sh rv"><div><span class="ttl">نفسك في <em>إيه</em> النهارده؟</span><p>دوس على القسم وهيوديك عليه في المنيو</p></div></div>
+ <div class="ctiles" id="ctiles"></div>
+</div></section>
+
+<section id="budget" class="bandbg"><div class="wrap">
+ <div class="sh rv"><div><span class="ttl">على قد ما في <em>جيبك</em></span><p>قول معاك كام، ونظبطلك أكلة بحري على القد</p></div></div>
+ <div class="bud rv"><div><div class="bchips" id="bchips" role="group" aria-label="الميزانية"></div><p class="bnote">الأسعار من المنيو أول بأول، ومن غير التوصيل.</p></div><div class="budc" id="budc"></div></div>
+</div></section>
 
 <section id="menu">
  <div class="wrap"><div class="sh rv"><div><span class="ttl">المنيو <em>كامل</em></span><p>دوس على أي صنف عشان تضيفه للسلة • الأسعار بالجنيه</p></div></div></div>
@@ -577,6 +639,13 @@ document.querySelectorAll('[data-soc2]').forEach(e=>e.innerHTML=SOC.slice(0,3).m
 $('socg').innerHTML=SOC.map(s=>`<a class="sc rv" href="${s.u}" target="_blank" rel="noopener"><div class="bx ${s.c}"><svg class="ico"><use href="#${s.i}"/></svg></div><div><b>${s.n}</b><span><bdi>${s.d}</bdi></span></div><svg class="ico arr"><use href="#i-ext"/></svg></a>`).join('');
 // ===== menu helpers =====
 const ORDER=Object.keys(S);
+// ===== عروض اليوم =====
+// صاحب المحل بيكتبها من صفحة prices/ وبتتحفظ في PRICES.o، وكل عرض بيختفي لوحده بعد آخر يوم ليه (e).
+// لو مفيش عروض شغالة، القسم بيعرض أصناف "عرض" اللي في المنيو وترتيبها بيتغير كل يوم.
+const cairoDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const TODAY=cairoDay(),plain=t=>String(t||'').replace(/[<>&"]/g,' ').trim();
+const OFFERS=(typeof PRICES!=='undefined'&&PRICES.o||[]).filter(o=>(!o.e||o.e>=TODAY)&&o.n&&o.p>0);
+S.offers={t:'عروض النهارده',cols:[],rows:OFFERS.map(o=>[plain(o.n),[+o.p],plain(o.d),'hot',1,{was:+o.w||0}])};
 // أسعار اليوم اللي صاحب المحل بيحطها من صفحة prices/ بتغلب أسعار menu-data.js
 if(typeof PRICES!=='undefined')ORDER.forEach(k=>S[k].rows.forEach(r=>{const v=PRICES.p[k+'|'+r[0]];if(v)r[1]=v}));
 const LBL={new:'<span class="lbl new">جديد</span>',hot:'<span class="lbl hot">عرض</span>',star:'<span class="lbl star">★ مميز</span>'};
@@ -613,6 +682,15 @@ const idx=(k,n)=>S[k].rows.findIndex(r=>r[0]===n);
 const pcard=(k,i,tg,gold)=>{const r=S[k].rows[i];return `<article class="pc txt rv"><div class="bd"><span class="tg ${gold?'gold':''}">${tg}</span><h3>${r[0]}</h3><div class="d">${r[2]||S[k].note||S[k].t}</div><div class="ft">${priceHTML(k,i,1)}${addHTML(k,i)}</div></div></article>`};
 const BEST=[['meals','وجبة ميكس سي فود'],['meals','وجبة البلطي'],['tagen','طاجن وايت صوص سي فود'],['tagen','طاجن وايت صوص جمبري'],['hawa','حواوشي ملوك البحر'],['sides','شوربة كريمة سي فود']];
 $('offGrid').innerHTML=BEST.map(([k,n])=>pcard(k,idx(k,n),'★ مميز',1)).join('');
+// ===== شريط، عروض، أقسام =====
+{const L=OFFERS.length?OFFERS.map((o,i)=>['offers',i]):(()=>{const h=ORDER.flatMap(k=>S[k].rows.map((r,i)=>[k,i,r])).filter(x=>x[2][3]==='hot'&&x[2][1]!==D),n=Math.floor(Date.parse(TODAY)/864e5)%h.length;return[...h.slice(n),...h.slice(0,n)].slice(0,3)})();
+ $('dayOff').innerHTML=L.map(([k,i],j)=>{const r=S[k].rows[i],w=meta(k,i).was;return `<article class="do"><span class="tg">${j?'عرض':'عرض اليوم'}</span><h3>${r[0]}</h3><div class="d">${r[2]||(k==='offers'?'':S[k].t)}</div><div class="ft"><div>${priceHTML(k,i,1)}${w>r[1][0]?`<s>${w} ج</s>`:''}</div>${addHTML(k,i)}</div></article>`}).join('');
+ $('offDay').textContent=new Date().toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long'})+' • العروض بتتجدد كل يوم';
+ const T=['سمك طازة كل يوم','<i>'+C.deliveryText+'</i>',...L.map(([k,i])=>S[k].rows[i][0]+' بـ '+S[k].rows[i][1][0]+' ج'),'<i>'+C.phones[0]+'</i>','اطلب على واتساب في دقيقة'].map(t=>t.startsWith('<i>')?`<span class="g">${t.slice(3,-4)}</span>`:`<span>${t}</span>`).join('');
+ $('tickTr').innerHTML=T.repeat(4);
+ const IC={"meals": "<path d=\"M6 30h36M9 30a15 15 0 0 1 30 0M24 15v-4M10 36h28\"/>", "tagen": "<path d=\"M7 24h34l-4 13a3 3 0 0 1-3 2H14a3 3 0 0 1-3-2zM4 24h40M17 17c-3-3 3-5 0-9M25 17c-3-3 3-5 0-9M33 17c-3-3 3-5 0-9\"/>", "sand": "<path d=\"M7 22c0-8 8-12 17-12s17 4 17 12zM6 28c4 4 8-3 12 0s8 3 12 0 8 4 12 0M8 34h32v1a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z\"/>", "hawa": "<circle cx=\"24\" cy=\"24\" r=\"17\"/><path d=\"M12 36 36 12M17 17l3 3M28 28l3 3M15 25l2 2M25 15l2 2\"/>", "fresh": "<path d=\"M5 24c7-11 22-13 31-3l7-6v18l-7-6C27 37 12 35 5 24z\"/><circle cx=\"14\" cy=\"22\" r=\"1.2\"/><path d=\"M21 17c3 4 3 10 0 14\"/>", "shrimp": "<path d=\"M37 12C22 6 9 14 9 26c0 9 8 14 16 13l5-3-4-4c-6 1-9-2-9-7 0-6 7-9 17-7zM37 12l5-5M37 12l6 1M17 14l4 6M11 23l7 1M13 34l5-4\"/><circle cx=\"31\" cy=\"14\" r=\"1\"/>", "imported": "<path d=\"M24 5v38M8 14l32 20M40 14 8 34M19 8l5 5 5-5M19 40l5-5 5 5\"/>", "salted": "<path d=\"M15 14h18v5c4 3 5 6 5 10v9a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-9c0-4 1-7 5-10zM13 8h22v6H13zM17 31c4-5 10-5 14 0-4 5-10 5-14 0z\"/>", "sides": "<path d=\"M5 25h38c0 9-6 15-14 15H19C11 40 5 34 5 25zM11 25c1-8 7-12 13-12s12 4 13 12M20 19l2 1M27 18l-1 2M24 24v-1\"/>", "extras": "<path d=\"M8 22h32l-3 14a5 5 0 0 1-5 4H16a5 5 0 0 1-5-4zM8 22c3-5 7-3 9-6s8-3 10 0 9 1 13 6M31 13l6-8\"/>"};
+ $('ctiles').innerHTML=ORDER.map(k=>{const p=S[k].rows.flatMap((r,i)=>opts(k,i)).map(o=>o.price).filter(x=>x!=null);
+  return `<a class="ctile" href="#c-${k}"><svg viewBox="0 0 48 48" aria-hidden="true">${IC[k]||IC.fresh}</svg><b>${S[k].t}</b><small>${S[k].rows.length} صنف${p.length?` • من <i>${Math.min(...p)} ج</i>`:''}</small></a>`}).join('')}
 // ===== cart state =====
 let cart=[];try{cart=JSON.parse(localStorage.getItem('mb_cart')||'[]')}catch(e){}
 // السلة القديمة تاخد أسعار النهارده، والصنف أو الحجم اللي اتشال يخرج منها
@@ -729,6 +807,34 @@ function setTab(k){tabs.forEach(t=>{const on=t.dataset.k===k;t.classList.toggle(
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(e.target.dataset.k)}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.cat').forEach(c=>spy.observe(c));
 tabs.forEach(t=>t.addEventListener('click',()=>{if($('q').value){$('q').value='';filter('')}}));
+// ===== على قد جيبك =====
+// كل تشكيلة: [الاسم, [[القسم, الصنف, الحجم, العدد]…]] والأسعار بتتحسب من المنيو لوحدها
+const COMBOS=[
+ ['سندوتشين فيليه',[['sand','سندوتش فيليه','صغير',2],['extras','ثومية','',1]]],
+ ['سندوتش كبير وبطاطس',[['sand','سندوتش فيليه','كبير',1],['extras','بطاطس','',1]]],
+ ['سندوتش جمبري وأرز',[['sand','سندوتش جمبري','صغير',1],['sides','أرز صيادية','صغير',1]]],
+ ['غدا بلطي لفرد',[['meals','وجبة البلطي','',1]]],
+ ['حواوشي وبطاطس',[['hawa','حواوشي سي فود','صغير',1],['extras','بطاطس','',1],['extras','طحينة','',1]]],
+ ['وجبة جمبري ومعاها طحينة',[['meals','وجبة جمبري','',1],['extras','طحينة','',1]]],
+ ['طاجن وأرز صيادية',[['tagen','طاجن وايت صوص سي فود','صغير',1],['sides','أرز صيادية','صغير',1]]],
+ ['بلطي لاتنين',[['meals','وجبة البلطي','',2]]],
+ ['جمبري وفيليه لاتنين',[['meals','وجبة جمبري','',1],['meals','وجبة فيليه 3 قطع','',1]]],
+ ['حواوشي وشوربة',[['hawa','حواوشي ملوك البحر','',1],['sides','شوربة كريمة سي فود','صغير',1]]],
+ ['بلطي لأربعة',[['meals','وجبة البلطي','',4],['sides','تشكيلة سلطات','',1]]],
+ ['سفرة سي فود لاتنين',[['meals','وجبة ميكس سي فود','',2],['extras','صوص ملوك البحر المخصوص','',2]]],
+ ['طواجن وأرز لاتنين',[['tagen','طاجن وايت صوص جمبري','وسط',1],['tagen','طاجن ريد صوص سي فود','وسط',1],['sides','أرز صيادية','كبير',1]]]
+].map(([t,ls])=>{let tot=0;const l=ls.map(([k,n,z,q])=>{const i=idx(k,n),o=i<0?null:opts(k,i).find(x=>x.l===z);if(!o||o.price==null)return null;tot+=o.price*q;return{k,i,o,q,n}});return l.every(Boolean)?{t,l,tot}:null}).filter(Boolean);
+let bud=200,alt=0;
+function drawBud(){
+ $('bchips').innerHTML=[75,100,150,200,300,500].map(b=>`<button type="button" class="${b===bud?'on':''}" aria-pressed="${b===bud}" data-b="${b}">${b}<small>ج</small></button>`).join('');
+ const list=COMBOS.filter(c=>c.tot<=bud).sort((a,b)=>b.tot-a.tot),c=list[alt%list.length];
+ if(!c){$('budc').innerHTML='<h4>جرّب ميزانية أكبر شوية</h4>';return}
+ $('budc').innerHTML=`<div class="hd"><div><div class="note">تشكيلة ${alt%list.length+1} من ${list.length}</div><h4>${c.t}</h4></div>${list.length>1?'<button type="button" class="alt" id="bAlt">وريني غيرها</button>':''}</div><ul class="bln">${c.l.map(l=>`<li><span>${l.q} × ${l.n}${l.o.l?` <small>(${l.o.l})</small>`:''}</span><b>${l.o.price*l.q} ج</b></li>`).join('')}</ul><div class="btot"><div>الحساب<b>${c.tot}</b>ج<em>${bud-c.tot?`ويفضل معاك ${bud-c.tot} ج`:'على القد بالظبط'}</em></div><button type="button" class="btn btn-red" id="bAdd"><svg class="ico"><use href="#i-cart"/></svg>ضيفها للسلة</button></div>`;
+ if($('bAlt'))$('bAlt').onclick=()=>{alt++;drawBud()};
+ $('bAdd').onclick=()=>{c.l.forEach(l=>addItem(l.k,l.i,l.o,l.q));toast('✓ التشكيلة اتضافت للسلة')};
+}
+$('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){bud=+b.dataset.b;alt=0;drawBud()}});
+drawBud();
 // ===== header & drawer =====
 const hdr=$('hdr');const onScroll=()=>hdr.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const dr=$('drawer');
@@ -744,6 +850,7 @@ let newPrices=false;
 async function checkPrices(){
  if(document.hidden||typeof PRICES==='undefined')return;
  try{const t=await(await fetch('assets/prices.js?t='+Date.now(),{cache:'no-store'})).text(),m=t.match(/"at":"([^"]+)"/);if(m&&m[1]!==PRICES.at)newPrices=true}catch(e){}
+ if(cairoDay()!==TODAY)newPrices=true; // يوم جديد = عروض جديدة
  if(newPrices&&!document.querySelector('.ov.on,.drawer.on'))location.reload();
 }
 document.addEventListener('visibilitychange',checkPrices);
